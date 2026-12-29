@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Блочная модель CSS — учебная работа Тимура</title>
+  <meta name="description" content="Учебный пример блочной модели CSS из портфолио Тимура Дюсенова. Сравнение content-box и border-box, ширины, внутренних отступов и рамок элементов.">
+  <meta name="keywords" content="Тимур Дюсенов, портфолио, ПО-255, Павлодар, HTML, CSS, JavaScript, Figma, Photoshop, Blender, учебные проекты">
+  <meta name="author" content="Дюсенов Тимур">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#841c37">
+  <meta property="og:title" content="Блочная модель CSS — учебная работа Тимура">
+  <meta property="og:description" content="Учебный пример блочной модели CSS из портфолио Тимура Дюсенова. Сравнение content-box и border-box, ширины, внутренних отступов и рамок элементов.">
+  <meta property="og:image" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/images/preview/gallery.jpg">
+  <meta property="og:url" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/box.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Учебное портфолио Тимура Дюсенова">
+  <meta property="og:locale" content="ru_KZ">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Учебные проекты Тимура Дюсенова — HTML и CSS">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Блочная модель CSS — учебная работа Тимура">
+  <meta name="twitter:description" content="Учебный пример блочной модели CSS из портфолио Тимура Дюсенова. Сравнение content-box и border-box, ширины, внутренних отступов и рамок элементов.">
+  <meta name="twitter:image" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/images/preview/gallery.jpg">
+  <meta name="twitter:image:alt" content="Учебные проекты Тимура Дюсенова — HTML и CSS">
+  <link rel="canonical" href="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/box.html">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">К содержимому</a>
+  <header><a class="logo" href="index.html" aria-label="На главную">ТД.</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+    <nav id="nav" aria-label="Основная навигация"><a href="index.html">Главная</a><a href="about.html">Обо мне</a><a href="gallery.html">Работы</a><a href="contacts.html">Контакты</a></nav></header>
+  <main id="main"><section class="page-title"><small>Учебный пример / ЛПР №5</small></section><div class="box-demo"><h1>Блочная модель CSS</h1>
+    <p>У всех блоков ширина 300 px, рамка 5 px и внешние отступы 15 px. Подписи показывают ширину вместе с рамкой.</p>
+    <div class="row">
+      <figure>
+        <div class="box first">Пример блока с текстом</div>
+        <figcaption>content-box · 350 px</figcaption>
+      </figure>
+      <figure>
+        <div class="box second">Пример блока с текстом</div>
+        <figcaption>border-box · 300 px</figcaption>
+      </figure>
+      <figure>
+        <div class="box third">Пример блока с текстом</div>
+        <figcaption>border-box · 300 px</figcaption>
+      </figure>
+    </div>
+    <h2>Сравнение</h2>
+    <p>В первом блоке к ширине текста прибавляются отступы и рамка. Получается 300 + 2 × 20 + 2 × 5 = 350 px.</p>
+    <p>Во втором блоке отступы и рамка входят в 300 px. Для текста остаётся 250 px. В третьем блоке padding увеличен до 30 px, поэтому для текста остаётся 230 px, а ширина блока сохраняется.</p>
+    <p>С учётом внешних отступов блоки занимают 380, 330 и 330 px соответственно.</p>
+  </div></main>
+  <footer><span>Тимур Дюсенов · ПО-255 · Павлодар</span><a href="box.html">Блочная модель CSS</a><a href="#top">Наверх ↑</a></footer>
+</body>
+</html>
