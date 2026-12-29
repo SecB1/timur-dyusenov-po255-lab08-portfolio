@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070610">
+  
+  <title>Дальний план — виртуальная выставка</title>
+  <link rel="icon" href="images/mark.svg">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/horizon.png" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/sculpture.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/scene.js"></script>
+  <meta name="description" content="Виртуальная выставка «Дальний план»: шесть пейзажных фотографий, три вращающиеся 3D-скульптуры, слайд-шоу и звуковое сопровождение.">
+  <meta name="keywords" content="Дальний план, фотогалерея, пейзаж, 3D, скульптура, слайд-шоу, адаптивность, Тимур Дюсенов">
+  <meta name="author" content="Дюсенов Тимур">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Дальний план — виртуальная выставка">
+  <meta property="og:description" content="Виртуальная выставка «Дальний план»: шесть пейзажных фотографий, три вращающиеся 3D-скульптуры, слайд-шоу и звуковое сопровождение.">
+  <meta property="og:image" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/images/gallery/dalniy-plan.jpg">
+  <meta property="og:url" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/projects/dalniy-plan/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Дальний план">
+  <meta property="og:locale" content="ru_KZ">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Главная страница виртуальной выставки «Дальний план»">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Дальний план — виртуальная выставка">
+  <meta name="twitter:description" content="Виртуальная выставка «Дальний план»: шесть пейзажных фотографий, три вращающиеся 3D-скульптуры, слайд-шоу и звуковое сопровождение.">
+  <meta name="twitter:image" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/images/gallery/dalniy-plan.jpg">
+  <meta name="twitter:image:alt" content="Главная страница виртуальной выставки «Дальний план»">
+  <link rel="canonical" href="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/projects/dalniy-plan/index.html">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.7Q6 2.7 7.8 3.8L20 11Q21.6 12 20 13L7.8 20.2Q6 21.3 6 19.3Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="spark" viewBox="0 0 40 40"><path stroke="none" fill="currentColor" d="M20 0C21.7 15 24 18 40 20C24 22 21.7 25 20 40C18.3 25 16 22 0 20C16 18 18.3 15 20 0Z"/></symbol>
+  </svg>
+  <a href="#gallery" class="skip">К фотографиям</a>
+
+  <header class="header wrap">
+    <a class="brand" href="#home"><img src="images/mark.svg" width="50" height="44" alt="">Дальний план</a>
+    <nav aria-label="Основное меню" id="menu">
+      <a href="#home" aria-current="page">Главная</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#about">О проекте</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="sound glass js" aria-pressed="false" aria-label="Звук">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="sound-label">Звук выкл.</span>
+    </button>
+    <button class="menu-toggle circle" aria-label="Меню" aria-controls="menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section id="home" class="hero" aria-labelledby="title">
+      <img src="images/horizon.png" class="sky" alt="Горные хребты в свете сиреневых сумерек">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="hero-content wrap">
+        <div class="intro">
+          <p class="eyebrow">Виртуальная выставка</p>
+          <h1 id="title">Дальний <em>план<svg aria-hidden="true"><use href="#spark"/></svg></em></h1>
+          <p class="lead">Путешествие в мир пейзажной фотографии<br class="wide"> от горных вершин до далёких туманностей.</p>
+          <a class="primary" href="#gallery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>
+            Открыть галерею
+          </a>
+        </div>
+        <div class="stage">
+          <div class="halo"></div>
+          <div class="orbit rear"></div>
+          <div class="object">
+            <img class="poster" src="images/knot.webp" alt="Скульптура из жидкого металла">
+            <canvas id="art" width="500" height="500" tabindex="0" role="group" aria-label="Вращение 3D-скульптуры. Перетащите мышью или нажимайте клавиши со стрелками."></canvas>
+          </div>
+          <div class="orbit front"><span class="beacon"></span></div>
+          <img class="satellite sat1" src="images/orb.png" alt="">
+          <img class="satellite sat2" src="images/orb.png" alt="">
+          <img class="satellite sat3" src="images/orb.png" alt="">
+          <svg class="glint g1" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="glint g2" aria-hidden="true"><use href="#spark"/></svg>
+        </div>
+      </div>
+      <div class="hero-controls wrap">
+        <a class="scroll" href="#gallery"><span class="mouse"></span>Листайте вниз</a>
+        <div class="hint js">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13V5a1.65 1.65 0 0 1 3.3 0v5.2-1a1.6 1.6 0 0 1 3.2 0v1.9-.6a1.6 1.6 0 0 1 3.2 0V12a1.6 1.6 0 0 1 3.2.2v3.5c0 4.2-2.6 6.3-6 6.3h-2c-2.8 0-4.3-1.6-5.7-3.2l-4.7-5.5c-1.1-1.6.7-3.1 2.3-2.4L9 13Z"/><path d="M5 2 2 5l3 3M16 2l3 3-2 2"/></svg>
+          Вращайте объект
+        </div>
+        <div class="selector js" role="group" aria-label="Выбор 3D-скульптуры">
+          <button class="motion circle" aria-label="Остановить анимацию" title="Остановить анимацию"><svg><use href="#pause"/></svg></button>
+          <div class="counter" aria-live="polite"><span id="current">01</span><span class="meter"></span><span>03</span></div>
+          <button class="circle previous" aria-label="Предыдущая форма"><svg><use href="#back"/></svg></button>
+          <button class="circle following" aria-label="Следующая форма"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="gallery wrap" aria-labelledby="gallery-title">
+      <div class="section-head">
+        <h2 id="gallery-title">Галерея<sup>06</sup></h2>
+        <button class="slideshow glass js"><svg><use href="#play"/></svg>Слайд-шоу</button>
+      </div>
+      <div class="cards">
+        <article>
+          <a href="images/lake.jpg" class="frame" aria-label="Открыть фото «Горное озеро»">
+            <img src="images/lake.jpg" width="1200" height="800" loading="lazy" alt="Домик у зеркального озера в горах">
+            <span class="circle"><svg><use href="#expand"/></svg></span>
+          </a>
+          <div class="caption"><h3>Горное озеро</h3><small>1200 × 800</small></div>
+          <p>Вода стирает границу между горами и небом.</p>
+        </article>
+        <article>
+          <a href="images/dunes.jpg" class="frame" aria-label="Открыть фото «Красные скалы»">
+            <img src="images/dunes.jpg" width="1200" height="795" loading="lazy" alt="Красные скалы в пустынной долине">
+            <span class="circle"><svg><use href="#expand"/></svg></span>
+          </a>
+          <div class="caption"><h3>Красные скалы</h3><small>1200 × 795</small></div>
+          <p>Полуденное солнце обнажает слои песчаника.</p>
+        </article>
+        <article>
+          <a href="images/forest.jpg" class="frame" aria-label="Открыть фото «Лесная тропа»">
+            <img src="images/forest.jpg" width="1200" height="799" loading="lazy" alt="Тропа в освещённом солнцем лесу">
+            <span class="circle"><svg><use href="#expand"/></svg></span>
+          </a>
+          <div class="caption"><h3>Лесная тропа</h3><small>1200 × 799</small></div>
+          <p>Между стволами тянутся полосы света.</p>
+        </article>
+        <article>
+          <a href="images/coast.jpg" class="frame" aria-label="Открыть фото «Линия прилива»">
+            <img src="images/coast.jpg" width="1200" height="777" loading="lazy" alt="Волны на песчаном пляже на закате">
+            <span class="circle"><svg><use href="#expand"/></svg></span>
+          </a>
+          <div class="caption"><h3>Линия прилива</h3><small>1200 × 777</small></div>
+          <p>Тонкая пена оставляет узоры на песке.</p>
+        </article>
+        <article>
+          <a href="images/mountains.jpg" class="frame" aria-label="Открыть фото «Снежные пики»">
+            <img src="images/mountains.jpg" width="1200" height="800" loading="lazy" alt="Долина и заснеженные пики за соснами">
+            <span class="circle"><svg><use href="#expand"/></svg></span>
+          </a>
+          <div class="caption"><h3>Снежные пики</h3><small>1200 × 800</small></div>
+          <p>За тёмными кронами белеют вершины.</p>
+        </article>
+        <article>
+          <a href="images/stars.jpg" class="frame" aria-label="Открыть фото «Туманность»">
+            <img src="images/stars.jpg" width="1200" height="1140" loading="lazy" alt="Голубая туманность в форме пузыря">
+            <span class="circle"><svg><use href="#expand"/></svg></span>
+          </a>
+          <div class="caption"><h3>Туманность</h3><small>1200 × 1140</small></div>
+          <p>Свет звёзд очерчивает оболочку из газа.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="about wrap" aria-labelledby="about-title">
+      <img src="images/valley.jpg" width="1200" height="715" loading="lazy" alt="Облака над горной долиной на рассвете">
+      <div>
+        <p class="eyebrow">О проекте</p>
+        <h2 id="about-title">Дальний <em>план</em></h2>
+        <p>Как меняется пейзаж, если отойти на шаг? А если отдалиться от Земли на тысячи световых лет?</p>
+        <p>В шести кадрах с <a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash</a> можно разглядеть общие формы. Изгибы берегов повторяются в горных хребтах и в облаках космического газа.</p>
+        <p>Три скульптуры на главном экране продолжают эту игру линий. Покрутите их, чтобы увидеть, как меняются силуэты и отражения.</p>
+      </div>
+    </section>
+  </main>
+  <footer id="contacts" class="wrap">
+    <a class="brand" href="#home"><img src="images/mark.svg" width="50" height="44" alt="">Дальний план</a>
+    <a href="../../index.html">Портфолио Тимура</a>
+    <a href="#home">Наверх</a>
+  </footer>
+
+  <dialog aria-labelledby="photo-title">
+    <div class="viewer">
+      <div class="tools">
+        <span class="position"></span>
+        <button class="circle auto" aria-label="Запустить слайд-шоу"><svg><use href="#play"/></svg></button>
+        <a class="circle save" href="images/lake.jpg" download aria-label="Скачать фото"><svg><use href="#download"/></svg></a>
+        <button class="circle close" autofocus aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="picture">
+        <button class="circle prev" aria-label="Предыдущее фото"><svg><use href="#back"/></svg></button>
+        <img src="images/lake.jpg" alt="" draggable="false" loading="lazy">
+        <button class="circle next" aria-label="Следующее фото"><svg><use href="#next"/></svg></button>
+      </div>
+      <div class="description" aria-live="polite">
+        <h3 id="photo-title">Горное озеро</h3><p></p>
+      </div>
+      <div class="timeline"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Дальний план — демонстрация адаптивности</title>
+  <style>
+    * {box-sizing: border-box}
+    body {background:#151321;color:#f4f1ff;font:16px/1.4 system-ui,sans-serif;margin:0;text-align:center}
+    main {display:flex;flex-direction:column;gap:16px;height:100dvh;padding:14px}
+    nav {display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    button {font:inherit;color:inherit;background:transparent;border:1px solid #625874;border-radius:24px;cursor:pointer;padding:9px 15px}
+    [aria-pressed=true] {background:#d7bdff;color:#140e22}
+    .screen {position:relative;flex:auto;min-height:0}
+    iframe {position:absolute;left:50%;top:50%;border:0;background:#07060d;transform-origin:center;outline:1px solid #766d8f}
+    output {color:#ddcaff}
+    @media(max-width:520px) {button {font-size:14px;padding:6px 9px} main {padding:8px;gap:8px}}
+  </style>
+  <meta name="theme-color" content="#151321">
+  <meta name="description" content="Проверка адаптивности сайта «Дальний план»: выберите размер компьютера, планшета или смартфона и посмотрите, как меняются меню, галерея и 3D-сцена.">
+  <meta name="keywords" content="Дальний план, фотогалерея, пейзаж, 3D, скульптура, слайд-шоу, адаптивность, Тимур Дюсенов">
+  <meta name="author" content="Дюсенов Тимур">
+  <meta name="robots" content="noindex, follow">
+  <meta property="og:title" content="Дальний план — демонстрация адаптивности">
+  <meta property="og:description" content="Проверка адаптивности сайта «Дальний план»: выберите размер компьютера, планшета или смартфона и посмотрите, как меняются меню, галерея и 3D-сцена.">
+  <meta property="og:image" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/images/gallery/dalniy-plan.jpg">
+  <meta property="og:url" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/projects/dalniy-plan/sizes.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Дальний план">
+  <meta property="og:locale" content="ru_KZ">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Главная страница виртуальной выставки «Дальний план»">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Дальний план — демонстрация адаптивности">
+  <meta name="twitter:description" content="Проверка адаптивности сайта «Дальний план»: выберите размер компьютера, планшета или смартфона и посмотрите, как меняются меню, галерея и 3D-сцена.">
+  <meta name="twitter:image" content="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/images/gallery/dalniy-plan.jpg">
+  <meta name="twitter:image:alt" content="Главная страница виртуальной выставки «Дальний план»">
+  <link rel="canonical" href="https://SecB1.github.io/timur-dyusenov-po255-lab08-portfolio/projects/dalniy-plan/sizes.html">
+</head>
+<body>
+<main>
+  <nav aria-label="Размер окна">
+    <button data-size="1366,768" aria-pressed="true">Компьютер 1366 × 768</button>
+    <button data-size="768,1024" aria-pressed="false">Планшет 768 × 1024</button>
+    <button data-size="390,844" aria-pressed="false">Смартфон 390 × 844</button>
+  </nav>
+  <div class="screen"><iframe title="Сайт в выбранном размере" src="index.html" width="1366" height="768"></iframe></div>
+  <output></output>
+</main>
+<script>
+  const frame=document.querySelector('iframe');
+  const area=document.querySelector('section');
+  const controls=document.querySelectorAll('button');
+  function fit(){
+    const scale=Math.min(1,area.clientWidth/frame.width,area.clientHeight/frame.height);
+    frame.style.transform='translate(-50%, -50%) scale('+scale+')';
+    document.querySelector('output').textContent='Масштаб показа '+Math.round(scale*100)+' %. Прокрутите страницу до галереи, чтобы сравнить число колонок.';
+  }
+  controls.forEach(button=>button.onclick=()=>{
+    controls.forEach(other=>other.setAttribute('aria-pressed',other===button));
+    [frame.width,frame.height]=button.dataset.size.split(',');
+    fit();
+  });
+  new ResizeObserver(fit).observe(area);
+  fit();
+</script>
+</body>
+</html>
